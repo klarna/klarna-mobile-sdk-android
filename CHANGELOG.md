@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.18.0] - 2026-12-04
+
+- `KlarnaHybridSDK` now reports a failed `addWebView` or `newPageLoad` to `onErrorOccurred` and the `eventHandler`, using the new `AddWebViewFailed` and `NewPageLoadFailed` errors, and also sends their `SdkNotAvailable` error to `onErrorOccurred`. `onErrorOccurred` is now always called on the main thread.
+- `KlarnaHybridSDK.shouldFollowNavigation` now returns true when the SDK is disabled, as on iOS.
+- `returnURL` is now optional in the `KlarnaHybridSDK` constructors and the deprecated `PaymentView.initialize`. It was already ignored there, as the SDK provides its own return URL.
+- When `accountId` is set in `KlarnaConfiguration`, the `Klarna-Partner-Account` header is now sent on all client API calls, not only on payment requests.
+- :warning: **Behaviour change**: event params from Klarna web content, in `KlarnaProductEvent.params` and in `KlarnaEventCallback.onEvent`, now arrive in the same form for every event: nested objects as `Map`, arrays as `List`, whole numbers as `Long`, and `null` values left out. Objects and arrays nested more than 10 levels deep are left out. Before, some events delivered nested objects as JSON strings, arrays as `JsonArray` and whole numbers as `Int`.
+- Added support for opening external apps through app links only.
+- Internal improvements to analytics.
+
 ## [2.17.0] - 2026-11-23
 
 - Added a redirectUrl parameter to Sign in with Klarna (KlarnaSignInSDK and KlarnaSignInButton) so that external apps such as BankID can return to your app without interrupting the sign-in flow.
