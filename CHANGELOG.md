@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.19.0] - 2026-12-16
+
+- The payment category is now optional in `KlarnaPaymentView`, and its constructor takes `category: String?`. Load, load payment review, authorize, reauthorize and finalize no longer fail with `CategoryNotSetError` when no category is set, and the category can be changed at any time instead of throwing an `IllegalStateException` when set a second time.
+- :warning: **Deprecation**: `KlarnaPaymentsSDKError.ERROR_CATEGORY_NOT_SET` is deprecated, as the SDK no longer reports `CategoryNotSetError` now that the payment category is optional.
+- Klarna Express Checkout's `KlarnaExpressCheckoutButtonAuthorizationResponse` now includes the session's payment method categories in the new `paymentMethodCategories` property.
+- Klarna Network Messaging placements can now be styled with the new `KlarnaMessagingPlacementStyle`, passed as `style` to `KlarnaMessagingPlacementConfiguration.CreditPromotionAutoSize` and `CreditPromotionBadge`, in both `KlarnaMessagingPlacementView` and the Compose `KlarnaMessagingPlacement`. It sets the text alignment (`KlarnaMessagingTextAlignment`), the position of the Klarna badge (`KlarnaMessagingBadgeAlignment`), the font, the font size and the text color.
+- An exception thrown from your own callback code in `KlarnaNetworkSession.token`, `KlarnaNetworkSession.clear` or Klarna Network Identity is no longer caught by the SDK and reported back to you as a second, failed result. It now reaches your app like any other exception from your code.
+- Internal improvements to analytics.
+
 ## [2.18.0] - 2026-12-04
 
 - `KlarnaHybridSDK` now reports a failed `addWebView` or `newPageLoad` to `onErrorOccurred` and the `eventHandler`, using the new `AddWebViewFailed` and `NewPageLoadFailed` errors, and also sends their `SdkNotAvailable` error to `onErrorOccurred`. `onErrorOccurred` is now always called on the main thread.
