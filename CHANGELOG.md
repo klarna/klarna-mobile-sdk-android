@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.19.1] - 2026-12-28
+
+- Improved the transitions of full-screen views, overlays and Custom Tabs.
+- Fixed the height and position of full-screen views shown at the top or bottom of the screen.
+- Improved the handover to the Klarna app in Klarna Network payments.
+- Klarna Network Identity sign-in now uses the device locale when no `locale` is set.
+- Internal improvements to analytics and network requests.
+
 ## [2.19.0] - 2026-12-16
 
 - The payment category is now optional in `KlarnaPaymentView`, and its constructor takes `category: String?`. Load, load payment review, authorize, reauthorize and finalize no longer fail with `CategoryNotSetError` when no category is set, and the category can be changed at any time instead of throwing an `IllegalStateException` when set a second time.
