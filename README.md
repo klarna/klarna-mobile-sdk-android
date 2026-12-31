@@ -10,7 +10,7 @@ We offer a seamless and straightforward way to
 
 * Render individual payment methods through **Klarna Payments**
 * Give your customers a running start into the purchasing flow with **On-site Messaging**
-* Let customers quickly and safely sign for your platform using their Klarna account via **Sign in with Klarna**
+* Let customers quickly and safely sign up for your platform using their Klarna account via **Sign in with Klarna**
 
 and so much more in a single package!
 
@@ -27,7 +27,7 @@ and so much more in a single package!
 ### Requirements
 * Android 4.4 or later.
 
-### Documentations
+### Documentation
 
 * [Overview](https://docs.klarna.com/payments/mobile-payments/before-you-start/introduction-mobile-integrations/)
 * [Using the Mobile SDK on Android](https://docs.klarna.com/payments/mobile-payments/integrate-with-mobile-sdk/android/native-view/)
@@ -37,10 +37,10 @@ and so much more in a single package!
 
 ### Integrations
 
-Klarna Mobile SDK offers two different integration types; standalone and WebView. Both of these types include multiple product integrations underneath and they are separated by the integration API offered by the SDK.
+Klarna Mobile SDK offers two different integration types: standalone and WebView. Both of these types include multiple product integrations underneath and they are separated by the integration API offered by the SDK.
 
 #### Standalone Integrations
-Standalone integrations are product integrations offered with native API. Most of these integrations are fully native while there are some integrations that are using WebView internally. This means even if the integration is via a WebView you don't have to manage a WebView instance and instead you get a customized View or SDK instance that you can use directly with native APIs.
+Standalone integrations are product integrations offered with native APIs. Most of these integrations are fully native while there are some integrations that are using WebView internally. This means even if the integration is via a WebView you don't have to manage a WebView instance and instead you get a customized View or SDK instance that you can use directly with native APIs.
 
 #### WebView Integrations
 WebView integrations are solely based on WebViews and targeted to apps using WebViews in some parts of the app such as using Web checkout solutions in an app. These integrations either let integrator own a WebView or offer a WebView that's customized by the SDK and ready to be used out of the box.
